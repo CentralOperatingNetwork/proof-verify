@@ -1,0 +1,10 @@
+{
+  "name": "@con/proof-verify",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Verify the CON rating log yourself.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" }
+}
