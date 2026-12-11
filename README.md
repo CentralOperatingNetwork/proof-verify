@@ -57,6 +57,30 @@ One JSON object per line:
 | `prev` | Hash of the entry before |
 | `h` | Hash of this entry |
 
+## Minute anchors, signed answers and witnessed days
+
+```sh
+# Minute anchor: Merkle path from an entry to the root CON wrote to Solana that minute
+curl -L "https://www.centralonet.com/proof/anchor?h=<entry hash>&t=<entry time>&chain=rating" -o anchor.json
+node verify.mjs --anchor anchor.json [entry.json]
+
+# Signed API answer or feed event (Ed25519, key from /.well-known/con-keys.json)
+node verify.mjs --signed signed.json [public key, base64]
+
+# CON Witness: one finished day of the proof chain, its minute roots and the member devices that signed it
+curl -L "https://www.centralonet.com/proof/witness?day=2026-12-10" -o day.json
+curl -L "https://www.centralonet.com/proof/witness?day=2026-12-09" -o day-before.json
+node verify.mjs --witness day.json day-before.json
+```
+
+## Public notary
+
+Every day at 03:17 UTC the workflow `witness` fetches the day before and checks it with `verify.mjs --witness`. Then it commits one line to [`witness/digests.txt`](witness/digests.txt): day, digest, minute roots and signatures. The day must name the digest of the day before as written in that file, and a day already written must not change. If CON ever shows a day differently, the run fails and nothing is written. The git history of this repository keeps every digest as it was on its day, outside CON's control.
+
+```sh
+node notary.mjs 2026-12-10
+```
+
 ## Tests
 
 ```sh

@@ -1,0 +1,27 @@
+name: witness
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: witness
+
+jobs:
+  notary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node notary.mjs
+      - run: |
+          git config user.name "con-witness"
+          git config user.email "con-witness@users.noreply.github.com"
+          git add witness/digests.txt
+          git diff --cached --quiet || git commit -m "witness: $(tail -1 witness/digests.txt | cut -d' ' -f1)"
+          git push
