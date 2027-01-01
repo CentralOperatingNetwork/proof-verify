@@ -1,3 +1,5 @@
+<a href="https://www.centralonet.com/proof"><img alt="proof-verify: check the CON rating log yourself" src="assets/cover.png" width="100%"></a>
+
 # proof-verify
 
 Verify the [CON rating log](https://www.centralonet.com/proof) yourself.
